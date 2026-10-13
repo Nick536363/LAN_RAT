@@ -12,8 +12,8 @@ def wait_for_available_connction(s: socket.socket, ip: str, port: int):
             continue
 
 
-KEY = b'zfx6nDaITNGITVPuB0aVamkO7rWi-hdR4wO5FbbBM_Q='
-IP = "10.100.6.209"
+KEY = b''
+IP = ""
 PORT = 8888
 SOCKET = socket.socket()
 fernet = Fernet(KEY)

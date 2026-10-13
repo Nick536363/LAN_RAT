@@ -33,7 +33,7 @@ def accept_clients(socket_list, clients, server_socket):
             print(f"[DISCONNECT] {broken}")
 
 
-KEY = b'zfx6nDaITNGITVPuB0aVamkO7rWi-hdR4wO5FbbBM_Q='
+KEY = b''
 PORT = 8888
 SERVER = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 IP = get_ip()
