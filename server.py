@@ -61,6 +61,9 @@ while True:
         for index, client in enumerate(clients):
             print(f"{index}. {client[1]}")
         continue
-    elif cmd[0] == ""
+    elif cmd[0] == "#":
+        to_delete = int(cmd[1:])
+        del clients[to_delete]
+        continue
     
     clients[current_socket][0].sendall(fernet.encrypt(cmd.encode("utf-8")))
