@@ -65,5 +65,7 @@ while True:
         to_delete = int(cmd[1:])
         del clients[to_delete]
         continue
+    else if cmd[0] == "!":
+        cmd = "TASKKILL /IM /F "+cmd[1:]
     
     clients[current_socket][0].sendall(fernet.encrypt(cmd.encode("utf-8")))
