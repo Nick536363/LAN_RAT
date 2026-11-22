@@ -42,4 +42,3 @@ while True:
         SOCKET.close()
         SOCKET = socket.socket()
         wait_for_available_connction(SOCKET, IP, PORT)
-
