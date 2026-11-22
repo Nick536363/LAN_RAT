@@ -6,6 +6,7 @@ server.py
 client.py
 # C extensions
 *.so
+*.out
 
 # Distribution / packaging
 .Python
