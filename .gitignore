@@ -7,7 +7,7 @@ client.py
 # C extensions
 *.so
 *.out
-
+*.exe
 # Distribution / packaging
 .Python
 build/
