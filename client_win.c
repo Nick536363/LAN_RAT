@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 
-#define IP ""
+#define IP "10.100.6.209"
 #define PORT 8080
 #define MASK "12345678900987654321"
 
@@ -27,8 +27,6 @@ int main(int argc, char const* argv[])
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(PORT);
 
-    // Convert IPv4 and IPv6 addresses from text to binary
-    // form
     if (InetPtonA(AF_INET, IP, &serv_addr.sin_addr) != 1) {
         printf("Invalid IP address\n");
         closesocket(client_fd);
@@ -56,7 +54,6 @@ int main(int argc, char const* argv[])
             }
             else {
                 closesocket(client_fd);
-                WSACleanup();
                 break;
             }
         }
