@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 
-#define IP "10.100.6.209"
+#define IP ""
 #define PORT 8080
 #define MASK "12345678900987654321"
 
