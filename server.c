@@ -31,25 +31,33 @@ void *console_thread(void *arg)
 
         while (scanf("%511s", cmd) < 1) continue;
 
-        if(strncmp(cmd, "l", 1) == 0){
+        if(cmd[0] == 'l'){
             for(int client = 0; client < clients; client++){
                 char ip[INET_ADDRSTRLEN] = {};
                 inet_ntop(AF_INET, &addr_list[client].sin_addr, ip, INET_ADDRSTRLEN);
                 printf("%d. %s\n",client, ip);
             }
-            continue;
         }
-        else if(strncmp(cmd, "@", 1) == 0){
+        else if(cmd[0] == '@'){
             printf("select current client: ");
             while(scanf("%d", &current_client) < 1) continue;
             char ip[INET_ADDRSTRLEN] = {};
             inet_ntop(AF_INET, &addr_list[current_client].sin_addr, ip, INET_ADDRSTRLEN);
             printf("Switched to %s\n", ip);
-            continue;
         }
 
-        xor_string(cmd, MASK, strlen(cmd));
-        send(fd_list[current_client], cmd, sizeof(cmd), 0);
+        else if(cmd[0] == '!'){
+            char to_kill[32] = {};
+            printf("proccess to kill: ");
+            while(scanf("%31s", to_kill) < 1) continue;
+            sprintf(cmd, "TASKKILL /IM /F %s", to_kill);
+            puts(cmd);
+        }
+        
+        else {
+            xor_string(cmd, MASK, strlen(cmd));
+            send(fd_list[current_client], cmd, sizeof(cmd), 0);
+        }
     }
 
     return NULL;
