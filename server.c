@@ -13,7 +13,7 @@
 
 #define PORT 8080
 #define MAX_CLIENTS 96
-#define MASK "12345678900987654321"
+#define MASK ""
 
 
 int clients = 0;
