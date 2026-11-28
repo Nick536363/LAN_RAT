@@ -6,9 +6,9 @@
 #include <stdlib.h>
 
 
-#define IP ""
+#define IP_CRYPT ""
 #define PORT 8080
-#define MASK "12345678900987654321"
+#define MASK ""
 
 int main(int argc, char const* argv[])
 {
@@ -16,7 +16,9 @@ int main(int argc, char const* argv[])
     SOCKET client_fd;
     struct sockaddr_in serv_addr = {};
     char cmd[512] = {};
-    
+    char ip[16] = {};
+    strncpy(ip, IP_CRYPT, sizeof(IP_CRYPT));
+    xor_string(ip, MASK, strlen(ip));
     if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
         printf("WSAStartup error: %d\n", WSAGetLastError());
         return 1;
@@ -27,7 +29,7 @@ int main(int argc, char const* argv[])
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(PORT);
 
-    if (InetPtonA(AF_INET, IP, &serv_addr.sin_addr) != 1) {
+    if (InetPtonA(AF_INET, ip, &serv_addr.sin_addr) != 1) {
         printf("Invalid IP address\n");
         closesocket(client_fd);
         WSACleanup();

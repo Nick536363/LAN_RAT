@@ -7,23 +7,26 @@
 #include <stdlib.h>
 
 
-#define IP ""
+#define IP_CRYPT ""
 #define PORT 8080
-#define MASK "12345678900987654321"
+#define MASK ""
 
 int main(int argc, char const* argv[])
 {
     int status, client_fd;
     struct sockaddr_in serv_addr;
     char cmd[512] = {};
-    
+    char ip[16] = {};
+
+    strncpy(ip, IP_CRYPT, sizeof(IP_CRYPT));
+    xor_string(ip, MASK, strlen(ip));
 
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(PORT);
 
     // Convert IPv4 and IPv6 addresses from text to binary
     // form
-    if (inet_pton(AF_INET, IP, &serv_addr.sin_addr) <= 0) 
+    if (inet_pton(AF_INET, ip, &serv_addr.sin_addr) <= 0) 
         return -1;
 
     for(;;){
