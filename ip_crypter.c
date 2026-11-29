@@ -11,7 +11,7 @@ int main(void)
     scanf("%15s", ip);
     printf("Enter mask: ");
     scanf("%254s", mask);
-    xor_string(ip, mask, strlen(ip));
+    func(ip, mask, strlen(ip));
     puts(ip);
     return 0;
 }

