@@ -22,9 +22,9 @@ The goal of this project is to **gain experience** working with *network sockets
 ## How to use it?
 
 You need to compile both `.c` files usuing C compiler:
-- server.c: Compiles only on UNIX-like operating systems, as it is written in accordance with the POSIX standard.
-- client.c: Compiles only on UNIX-like operating systems, as it is written in accordance with the POSIX standard.
-- client_win.c: Compiles only on Windows systems, as it is written in accordance with Winsock2 and Ws2Tcpip libraries.
+- `server.c`: Compiles only on UNIX-like operating systems, as it is written in accordance with the POSIX standard.
+- `client.c`: Compiles only on UNIX-like operating systems, as it is written in accordance with the POSIX standard.
+- `client_win.c`: Compiles only on Windows systems, as it is written in accordance with Winsock2 and Ws2Tcpip libraries.
 
 You can compile all files with the `.c` extension using the `make` utility, since all dependencies are specified in the `makefile`.
 
