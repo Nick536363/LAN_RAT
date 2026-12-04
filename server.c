@@ -11,9 +11,7 @@
 #include <pthread.h>
 
 
-#define PORT 8080
-#define MAX_CLIENTS 96
-#define MASK "" 
+#define MAX_CLIENTS 128
 
 int clients = 0;
 int current_client = 0;
@@ -22,13 +20,14 @@ int fd_list[MAX_CLIENTS] = {};
 
 void *console_thread(void *arg)
 {
-    char cmd[512] = {};
+    char cmd[CMD_SIZE] = {};
 
     for(;;){
         memset(cmd, 0, sizeof(cmd));
         printf("$ ");
 
-        while (fgets(cmd, 511, stdin) == NULL) continue;
+        if (fgets(cmd, 511, stdin) == NULL) continue;
+        cmd[strlen(cmd) - 1] = '\0';
 
         if(cmd[0] == 'l'){
             for(int client = 0; client < clients; client++){
@@ -40,7 +39,7 @@ void *console_thread(void *arg)
         }
         else if(cmd[0] == '@'){
             printf("select current client: ");
-            while(scanf("%d", &current_client) < 1) continue;
+            while (scanf("%d", &current_client) < 1);
             char ip[INET_ADDRSTRLEN] = {};
             inet_ntop(AF_INET, &addr_list[current_client].sin_addr, ip, INET_ADDRSTRLEN);
             printf("Switched to %s\n", ip);
@@ -50,15 +49,15 @@ void *console_thread(void *arg)
         else if(cmd[0] == '!'){
             char to_kill[32] = {};
             printf("proccess to kill: ");
-            while(scanf("%31s", to_kill) < 1) continue;
+            while (scanf("%31s", to_kill) < 1);
             sprintf(cmd, "TASKKILL /IM /F %s", to_kill);
             puts(cmd);
             continue;
         }
         
         
-        func(cmd, MASK, strlen(cmd));
-        send(fd_list[current_client], cmd, sizeof(cmd), 0);
+        func(cmd, MASK, sizeof(cmd));
+        send(fd_list[current_client], cmd, sizeof(cmd)-1, 0);
     }
 
     return NULL;
@@ -100,11 +99,6 @@ int main()
         exit(EXIT_FAILURE);
     }
 
-    int stdin_flags = fcntl(STDIN_FILENO, F_GETFL, 0);
-    if (fcntl(STDIN_FILENO, F_SETFL, stdin_flags | O_NONBLOCK) == -1){
-        perror("fcntl()");
-        exit(EXIT_FAILURE);
-    }
 
     if (listen(server_fd, MAX_CLIENTS) < 0) {
         perror("listen");
